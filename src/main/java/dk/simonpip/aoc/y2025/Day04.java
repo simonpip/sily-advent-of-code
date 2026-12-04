@@ -8,9 +8,9 @@ import java.util.List;
 public class Day04 {
     public static Pair<Integer, Grid<Boolean>> solveFirst(Grid<Boolean> grid) {
         int movableBales = 0;
-        Grid<Boolean> gridCopy = new Grid<>(grid.getHeight(), grid.getWidth(), false);
-        for (int x = 0; x < grid.getWidth(); x++) {
-            for (int y = 0; y < grid.getHeight(); y++) {
+        Grid<Boolean> gridCopy = new Grid<>(grid.getWidth(), grid.getHeight(), false);
+        for (int x = 0; x < grid.getHeight(); x++) {
+            for (int y = 0; y < grid.getWidth(); y++) {
                 boolean hasBale = grid.get(x, y);
                 if (!hasBale) {
                     continue;
@@ -48,7 +48,7 @@ public class Day04 {
     }
 
     private static int countNeighbour(Grid<Boolean> grid, int x, int y) {
-        if (x < 0 || y < 0 || x >= grid.getWidth() || y >= grid.getHeight()) {
+        if (x < 0 || y < 0 || x >= grid.getHeight() || y >= grid.getWidth()) {
             // Coordinates are outside grid, not a bale
             return 0;
         }

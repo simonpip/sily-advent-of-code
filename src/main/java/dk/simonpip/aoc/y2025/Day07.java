@@ -17,13 +17,13 @@ public class Day07 {
     }
 
     public static Pair<Integer, Long> solve(Experiment experiment) {
-        long[] beams = new long[experiment.getSplitters().getWidth()];
+        long[] beams = new long[experiment.getSplitters().getHeight()];
         beams[experiment.getStartingBeam()]++;
 
         int splittersHit = 0;
-        for (int x = 0; x < experiment.getSplitters().getHeight(); x++) {
+        for (int x = 0; x < experiment.getSplitters().getWidth(); x++) {
             long[] newBeams = new long[beams.length];
-            for (int y = 0; y < experiment.getSplitters().getWidth(); y++) {
+            for (int y = 0; y < experiment.getSplitters().getHeight(); y++) {
                 long currBeams = beams[y];
                 if (currBeams == 0) {
                     continue;

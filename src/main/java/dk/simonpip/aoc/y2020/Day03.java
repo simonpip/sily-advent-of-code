@@ -24,7 +24,7 @@ class Day03 {
         int x = left;
         int y = down;
         long count = 0;
-        while (y < landscape.getHeight()) {
+        while (y < landscape.getWidth()) {
             if (landscape.isTree(x, y)) {
                 count++;
             }
@@ -44,7 +44,7 @@ class Day03 {
         }
 
         boolean isTree(int x, int y) {
-            return get(x % getWidth(), y);
+            return get(x % getHeight(), y);
         }
     }
 }

@@ -26,8 +26,8 @@ class Day11 {
         }
 
         int count = 0;
-        for (int x = 0; x < current.getWidth(); x++) {
-            for (int y = 0; y < current.getHeight(); y++) {
+        for (int x = 0; x < current.getHeight(); x++) {
+            for (int y = 0; y < current.getWidth(); y++) {
                 count += countSeat(current, x, y);
             }
         }
@@ -37,8 +37,8 @@ class Day11 {
     private static Seating doGameOfLifeStep(Seating seating) {
         Seating nextStep = new Seating(seating);
 
-        for (int x = 0; x < seating.getWidth(); x++) {
-            for (int y = 0; y < seating.getHeight(); y++) {
+        for (int x = 0; x < seating.getHeight(); x++) {
+            for (int y = 0; y < seating.getWidth(); y++) {
                 SeatStatus current = seating.get(x, y);
                 if (current == SeatStatus.FLOOR) {
                     continue;
@@ -66,7 +66,7 @@ class Day11 {
     }
 
     private static int countSeat(Seating seating, int x, int y) {
-        if (x < 0 || x >= seating.getWidth() || y < 0 || y >= seating.getHeight()) {
+        if (x < 0 || x >= seating.getHeight() || y < 0 || y >= seating.getWidth()) {
             return 0;
         }
         return seating.get(x, y).people;
@@ -75,8 +75,8 @@ class Day11 {
     private static Seating doLongRangeGameOfLifeStep(Seating seating) {
         Seating nextStep = new Seating(seating);
 
-        for (int x = 0; x < seating.getWidth(); x++) {
-            for (int y = 0; y < seating.getHeight(); y++) {
+        for (int x = 0; x < seating.getHeight(); x++) {
+            for (int y = 0; y < seating.getWidth(); y++) {
                 SeatStatus current = seating.get(x, y);
                 if (current == SeatStatus.FLOOR) {
                     continue;
@@ -107,7 +107,7 @@ class Day11 {
         int newX = x + dX;
         int newY = y + dY;
 
-        if (newX < 0 || newX >= seating.getWidth() || newY < 0 || newY >= seating.getHeight()) {
+        if (newX < 0 || newX >= seating.getHeight() || newY < 0 || newY >= seating.getWidth()) {
             return 0;
         }
         SeatStatus seatStatus = seating.get(newX, newY);
@@ -127,12 +127,12 @@ class Day11 {
         }
 
         public boolean equalTo(Seating other) {
-            if (other == null || getHeight() != other.getHeight() || getWidth() != other.getWidth()) {
+            if (other == null || getWidth() != other.getWidth() || getHeight() != other.getHeight()) {
                 return false;
             }
 
-            for (int y = 0; y < getHeight(); y++) {
-                for (int x = 0; x < getWidth(); x++) {
+            for (int y = 0; y < getWidth(); y++) {
+                for (int x = 0; x < getHeight(); x++) {
                     if (get(x, y) != other.get(x, y)) {
                         return false;
                     }
