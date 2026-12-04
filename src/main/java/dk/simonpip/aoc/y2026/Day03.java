@@ -3,6 +3,8 @@ package dk.simonpip.aoc.y2026;
 import dk.simonpip.aoc.util.Grid;
 
 public class Day03 {
+    private Day03() {}
+
     public static int solveFirst(Grid<Boolean> grid) {
         int squares = 0;
         for (int y1 = 0; y1 < grid.getHeight() - 1; y1++) {
